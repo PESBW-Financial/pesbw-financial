@@ -57,8 +57,7 @@ export default function App() {
         </nav>
 
         <button className="logout-button" onClick={signOut}>
-  Sign Out
-</button>
+          Sign Out
         </button>
 
         <div className="sidebar-footer">
