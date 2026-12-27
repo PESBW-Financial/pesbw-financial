@@ -122,18 +122,18 @@ export default function App() {
   }
   async function signOut() { await supabase.auth.signOut(); }
 
-  if (loading) return <div className="loading-screen">Loading PESBW Financial…</div>;
+  if (loading) return <div className="loading-screen">Loading PE$BW Financial…</div>;
   if (!session) return <Auth />;
 
   return <div className="app">
     <aside className="sidebar">
-      <div className="brand"><div className="crown">♛</div><h2>PESBW</h2><span>FINANCIAL</span></div>
+      <div className="brand"><div className="crown">♛</div><h2>PE$BW</h2><span>FINANCIAL</span></div>
       <nav>{Object.entries(modules).map(([key,m]) => <button key={key} className={section === key ? "active" : ""} onClick={() => { setSection(key); cancelEdit(); setError(""); setNotice(""); }}>{key === "overview" ? "⌂" : key === "accounts" ? "▣" : key === "collections" ? "◈" : key === "scores" ? "↗" : "▧"} {m.label}</button>)}</nav>
       <button className="logout-button" onClick={signOut}>Sign Out</button>
       <div className="sidebar-footer"><span>YOUR CREDIT.</span><span>YOUR MONEY.</span><span>YOUR FUTURE.</span></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><p className="eyebrow">PESBW FINANCIAL • PERSONAL TEST PORTAL</p><h1>{section === "overview" ? "Your Financial Dashboard" : current.label}</h1></div><div className="profile-icon">{(session.user.email || "P").slice(0,1).toUpperCase()}</div></header>
+      <header className="topbar"><div><p className="eyebrow">PE$BW FINANCIAL • PERSONAL TEST PORTAL</p><h1>{section === "overview" ? "Your Financial Dashboard" : current.label}</h1></div><div className="profile-icon">{(session.user.email || "P").slice(0,1).toUpperCase()}</div></header>
       {error && <div className="alert error" role="alert">{error}</div>}
       {notice && <div className="alert success">{notice}</div>}
       {section === "overview" ? <>
@@ -150,7 +150,7 @@ export default function App() {
         {!busy && data.length === 0 && editing === null && <div className="empty-state"><div>✦</div><h3>No records yet</h3><p>Add your first {current.label.toLowerCase()} record to get started.</p><button className="primary-button" onClick={startNew}>Add first record</button></div>}
         {data.length > 0 && <div className="records-list">{data.map(row => <article className="record-card" key={row.id}><div className="record-main"><h3>{section === "accounts" ? pretty(row.account_name) : section === "collections" ? pretty(row.collection_agency || row.original_creditor) : section === "scores" ? pretty(row.credit_bureau) + " · " + pretty(row.credit_score) : section === "disputes" ? pretty(row.account_name) + " · " + pretty(row.credit_bureau) : pretty(row.document_name)}</h3><p>{section === "accounts" ? "Balance: " + pretty(row.account_balance) + " · Status: " + pretty(row.payment_status) : section === "collections" ? "Balance: " + pretty(row.current_balance) + " · Status: " + pretty(row.account_status) : section === "scores" ? pretty(row.score_model) + " · Date: " + pretty(row.score_date) : section === "disputes" ? "Status: " + pretty(row.dispute_status) + " · Deadline: " + pretty(row.response_deadline) : pretty(row.document_type) + " · " + pretty(row.description)}</p></div><div className="record-actions">{section === "documents" && row.file_path && <button onClick={() => openDocument(row)}>Open</button>}<button onClick={() => startEdit(row)}>Edit</button><button className="danger-button" onClick={() => removeRecord(row)}>Delete</button></div></article>)}</div>}
       </>}
-      <footer><strong>PESBW FINANCIAL</strong><p>Your Credit. Your Money. Your Future.</p><small>© {new Date().getFullYear()} PESBW LLC. Personal test portal.</small></footer>
+      <footer><strong>PE$BW FINANCIAL</strong><p>Your Credit. Your Money. Your Future.</p><small>© {new Date().getFullYear()} PESBW LLC. Personal test portal.</small></footer>
     </main>
   </div>;
 }
