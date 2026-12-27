@@ -35,6 +35,7 @@ export default function App() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({});
   const [upload, setUpload] = useState(null);
+  const [monitoringConnection, setMonitoringConnection] = useState(null);
 
   useEffect(() => {
     let alive = true;
@@ -58,6 +59,9 @@ export default function App() {
         return [key, data || []];
       }));
       setRows(Object.fromEntries(entries));
+      const { data: connection, error: connectionError } = await supabase.from("credit_monitoring_connections").select("*").maybeSingle();
+      if (connectionError) throw connectionError;
+      setMonitoringConnection(connection || null);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
   }
@@ -128,15 +132,15 @@ export default function App() {
   return <div className="app">
     <aside className="sidebar">
       <div className="brand"><h2>PESBW</h2><span>FINANCIAL</span></div>
-      <nav>{Object.entries(modules).map(([key,m]) => <button key={key} className={section === key ? "active" : ""} onClick={() => { setSection(key); cancelEdit(); setError(""); setNotice(""); }}>{key === "overview" ? "⌂" : key === "accounts" ? "▣" : key === "collections" ? "◈" : key === "scores" ? "↗" : "▧"} {m.label}</button>)}</nav>
+      <nav>{Object.entries(modules).map(([key,m]) => <button key={key} className={section === key ? "active" : ""} onClick={() => { setSection(key); cancelEdit(); setError(""); setNotice(""); }}>{key === "overview" ? "⌂" : key === "accounts" ? "▣" : key === "collections" ? "◈" : key === "scores" ? "↗" : "▧"} {m.label}</button>)}<button className={section === "monitoring" ? "active" : ""} onClick={() => { setSection("monitoring"); cancelEdit(); setError(""); setNotice(""); }}>↻ Credit Monitoring</button></nav>
       <button className="logout-button" onClick={signOut}>Sign Out</button>
       <div className="sidebar-footer"><span>YOUR CREDIT.</span><span>YOUR MONEY.</span><span>YOUR FUTURE.</span></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><p className="eyebrow">YOUR FINANCIAL OVERVIEW</p><h1>{section === "overview" ? "Your Financial Dashboard" : current.label}</h1></div><div className="profile-icon">{(session.user.email || "P").slice(0,1).toUpperCase()}</div></header>
+      <header className="topbar"><div><p className="eyebrow">YOUR FINANCIAL OVERVIEW</p><h1>{section === "overview" ? "Your Financial Dashboard" : section === "monitoring" ? "Credit Monitoring" : current.label}</h1></div><div className="profile-icon">{(session.user.email || "P").slice(0,1).toUpperCase()}</div></header>
       {error && <div className="alert error" role="alert">{error}</div>}
       {notice && <div className="alert success">{notice}</div>}
-      {section === "overview" ? <>
+      {section === "monitoring" ? <section className="monitoring-panel"><div className="section-heading"><h2>Connect your credit profile</h2><p>Securely authorize ongoing credit-profile updates through Spinwheel.</p></div><div className="record-form"><p><strong>Connection status:</strong> {monitoringConnection?.connection_status?.replaceAll("_"," ") || "Not connected"}</p><p><strong>Monitoring status:</strong> {monitoringConnection?.monitoring_status?.replaceAll("_"," ") || "Not subscribed"}</p><p><strong>Provider:</strong> Spinwheel</p><p className="muted">Automatic monitoring will become available after PESBW completes provider authorization, configures its secure API credentials, and enables the customer consent flow.</p><div className="alert">Sandbox setup is in progress. No real credit report has been requested and no live monitoring is active.</div><a className="text-button" href="https://docs.spinwheel.io/reference/api-authentication" target="_blank" rel="noreferrer">View Spinwheel API setup instructions ↗</a></div></section> : section === "overview" ? <>
         <section className="welcome"><div><p className="gold-label">FINANCIAL EMPOWERMENT</p><h2>Take control of your financial future.</h2><p>Organize your credit information, track accounts and collections, record score changes, manage disputes, and keep documents together.</p></div></section>
         <section className="section-heading"><h2>Your Snapshot</h2><p>Your private records, in one place.</p></section>
         <section className="feature-grid">{Object.entries(modules).filter(([key]) => key !== "overview").map(([key,m]) => <button className="feature-card dashboard-card" key={key} onClick={() => setSection(key)}><div className="feature-icon">{key === "accounts" ? "💳" : key === "collections" ? "📁" : key === "scores" ? "📈" : key === "disputes" ? "⚖️" : "🔒"}</div><h3>{m.label}</h3><p>Records saved in your secure account.</p><span className="view-link">{totals[key] ?? 0} records · Open →</span></button>)}</section>
