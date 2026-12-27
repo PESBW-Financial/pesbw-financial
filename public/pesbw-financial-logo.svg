@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="title desc">
 <title id="title">PE$BW Financial</title>
-<desc id="desc">PE$B in metallic gold followed immediately by a simple crown-shaped W, with FINANCIAL in red and A PESBW LLC Co. in gold.</desc>
-<defs>
-  <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff1b8"/><stop offset=".42" stop-color="#d4af37"/><stop offset="1" stop-color="#a87918"/></linearGradient>
-</defs>
+<desc id="desc">The final W in PE$BW is a simple gold crown, directly joined to the PE$B lettering. FINANCIAL appears below in red with the company descriptor in gold.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff1b8"/><stop offset=".45" stop-color="#d4af37"/><stop offset="1" stop-color="#a87918"/></linearGradient></defs>
 <rect width="760" height="250" rx="18" fill="#090909"/>
 <rect x="2" y="2" width="756" height="246" rx="16" fill="none" stroke="#d4af37" stroke-opacity=".72" stroke-width="2"/>
-<text x="28" y="126" fill="url(#gold)" font-family="Georgia,serif" font-size="112" font-weight="bold" letter-spacing="-5">PE$B</text>
-<!-- The W is drawn as a clean, simple crown silhouette and sits directly beside PE$B. -->
-<path d="M424 112 L450 52 L480 103 L510 52 L540 103 L570 52 L600 112 L600 126 L424 126 Z" fill="url(#gold)" stroke="#f7df91" stroke-width="3" stroke-linejoin="round"/>
-<path d="M424 112 L450 52 L480 103 L510 52 L540 103 L570 52 L600 112" fill="none" stroke="#fff0b4" stroke-width="3" stroke-linejoin="round"/>
+<text x="30" y="128" fill="url(#gold)" font-family="Georgia,serif" font-size="112" font-weight="bold" letter-spacing="-6">PE$B</text>
+<!-- Crown-shaped W: three simple points, with a clear W-shaped lower edge. -->
+<path d="M350 125 L375 54 L411 112 L450 54 L489 112 L525 54 L550 125 L525 125 L489 145 L450 125 L411 145 L375 125 Z" fill="url(#gold)" stroke="#f7df91" stroke-width="4" stroke-linejoin="round"/>
+<path d="M350 125 L375 54 L411 112 L450 54 L489 112 L525 54 L550 125" fill="none" stroke="#fff0b4" stroke-width="4" stroke-linejoin="round"/>
 <text x="380" y="184" text-anchor="middle" fill="#b51f32" font-family="Georgia,serif" font-size="48" letter-spacing="13">FINANCIAL</text>
 <path d="M150 203 H610" stroke="#d4af37" stroke-width="2"/>
 <text x="380" y="233" text-anchor="middle" fill="#e5c65e" font-family="Georgia,serif" font-size="20" letter-spacing="5">A PESBW LLC Co.</text>
