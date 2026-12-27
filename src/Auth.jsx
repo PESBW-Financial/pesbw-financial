@@ -26,7 +26,7 @@ export default function Auth() {
 
   return <main className="auth-page">
     <section className="auth-showcase">
-      <div className="auth-showcase-top"><span className="showcase-mark">♛</span><span>PE$BW <i>FINANCIAL</i></span></div>
+      <div className="auth-showcase-top"><img className="auth-logo" src="/pesbw-financial-logo.svg" alt="PE$BW Financial — A PESBW LLC Co." /></div>
       <div className="showcase-copy">
         <p className="showcase-kicker">A NEW STANDARD IN FINANCIAL CONFIDENCE</p>
         <h1>Your future.<br/><em>On your terms.</em></h1>
@@ -38,7 +38,7 @@ export default function Auth() {
     </section>
     <section className="auth-panel">
       <div className="auth-panel-inner">
-        <div className="mobile-brand"><span>♛</span><div><strong>PE$BW</strong><small>FINANCIAL</small></div></div>
+        <div className="mobile-brand"><img src="/pesbw-financial-logo.svg" alt="PE$BW Financial — A PESBW LLC Co." /></div>
         <div className="auth-intro"><span className="auth-overline">{mode === "login" ? "YOUR PRIVATE FINANCIAL SPACE" : "YOUR NEXT CHAPTER STARTS HERE"}</span><h2>{mode === "login" ? "Welcome back." : "Create your account."}</h2><p>{mode === "login" ? "Sign in to continue your journey." : "Set up your private client access."}</p></div>
         <form onSubmit={handleSubmit}>
           <label htmlFor="pesbw-email">Email address</label>
