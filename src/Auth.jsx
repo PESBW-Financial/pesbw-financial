@@ -26,7 +26,7 @@ export default function Auth() {
 
   return <main className="auth-page">
     <section className="auth-showcase">
-      <div className="auth-showcase-top"><span className="showcase-mark">♛</span><span>PESBW <i>FINANCIAL</i></span></div>
+      <div className="auth-showcase-top"><span className="showcase-mark">♛</span><span>PE$BW <i>FINANCIAL</i></span></div>
       <div className="showcase-copy">
         <p className="showcase-kicker">A NEW STANDARD IN FINANCIAL CONFIDENCE</p>
         <h1>Your future.<br/><em>On your terms.</em></h1>
@@ -38,7 +38,7 @@ export default function Auth() {
     </section>
     <section className="auth-panel">
       <div className="auth-panel-inner">
-        <div className="mobile-brand"><span>♛</span><div><strong>PESBW</strong><small>FINANCIAL</small></div></div>
+        <div className="mobile-brand"><span>♛</span><div><strong>PE$BW</strong><small>FINANCIAL</small></div></div>
         <div className="auth-intro"><span className="auth-overline">{mode === "login" ? "YOUR PRIVATE FINANCIAL SPACE" : "YOUR NEXT CHAPTER STARTS HERE"}</span><h2>{mode === "login" ? "Welcome back." : "Create your account."}</h2><p>{mode === "login" ? "Sign in to continue your journey." : "Set up your private client access."}</p></div>
         <form onSubmit={handleSubmit}>
           <label htmlFor="pesbw-email">Email address</label>
@@ -48,7 +48,7 @@ export default function Auth() {
           <button className="auth-submit" type="submit" disabled={loading}>{loading ? "Please wait…" : mode === "login" ? "Sign in to your account" : "Create secure account"}<span>→</span></button>
         </form>
         {message && <p className="auth-message" role="status">{message}</p>}
-        <p className="auth-switch">{mode === "login" ? "New to PESBW Financial?" : "Already have an account?"}<button type="button" onClick={() => {setMode(mode === "login" ? "signup" : "login");setMessage("");}}>{mode === "login" ? "Create an account" : "Sign in"}</button></p>
+        <p className="auth-switch">{mode === "login" ? "New to PE$BW Financial?" : "Already have an account?"}<button type="button" onClick={() => {setMode(mode === "login" ? "signup" : "login");setMessage("");}}>{mode === "login" ? "Create an account" : "Sign in"}</button></p>
         <div className="auth-assurance"><span>✧</span><p>Your information is protected by your secure account access. Never share your password.</p></div>
         <div className="auth-legal">© {new Date().getFullYear()} PESBW LLC <span>•</span> PESBW FINANCIAL</div>
       </div>
