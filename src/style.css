@@ -519,3 +519,52 @@ nav button:hover, nav button.active { background: #493066; color: #f0d28a; }
  .auth-intro {margin-bottom:28px}
  .auth-intro h2 {font-size:31px}
 }
+
+
+/* PE$BW Financial brand palette: black, gold, and red */
+:root {
+  --pesbw-black: #090909;
+  --pesbw-gold: #d4af37;
+  --pesbw-red: #9f1728;
+  --pesbw-ivory: #f7f4ed;
+  color: #171717;
+  background: var(--pesbw-ivory);
+}
+body { background:var(--pesbw-ivory); color:var(--pesbw-black); }
+.sidebar { background:linear-gradient(180deg,#080808,#1a1010); border-right:1px solid #d4af3740; }
+.brand h2,.crown,.sidebar-footer,.welcome .gold-label,.gold-label,.eyebrow { color:var(--pesbw-gold); }
+nav a:hover,nav a.active,nav button:hover,nav button.active { background:#9f17282b; color:#f0cf68; border-left:2px solid var(--pesbw-gold); }
+.main h1,.section-heading h2,.feature-card h3,.record-main h3,.form-heading h3 { color:#171313; }
+.welcome { background:linear-gradient(115deg,#080808 0%,#211313 58%,#761525 100%); border:1px solid #d4af3755; box-shadow:0 14px 35px #12070724; }
+.welcome-crown,.feature-icon { color:var(--pesbw-gold); }
+.feature-card,.record-form,.record-card,.empty-state { border-color:#e4d8b4; background:#fffefa; }
+.feature-card:hover { box-shadow:0 12px 25px #9f172814; }
+.view-link,.text-button { color:#8b1726; }
+.primary-button,.record-actions button { background:#111; border:1px solid var(--pesbw-gold); color:#f5d978; }
+.primary-button:hover,.record-actions button:hover { background:#8f1726; color:#fff; }
+.record-actions .danger-button { background:#9f1728; border-color:#9f1728; color:#fff; }
+.profile-icon { background:#111; border:1px solid var(--pesbw-gold); color:var(--pesbw-gold); }
+footer strong { color:#9f1728; }
+.auth-showcase { background:radial-gradient(ellipse at 76% 18%,#681c2c 0%,transparent 38%),linear-gradient(145deg,#050505 0%,#171010 58%,#3b1019 100%); }
+.auth-showcase:before,.auth-showcase:after { border-color:#d4af3740; }
+.auth-showcase-top,.showcase-mark,.showcase-copy h1 em,.showcase-rule small { color:var(--pesbw-gold); }
+.auth-showcase-top i { color:#d7c9c1; }
+.showcase-rule span { background:var(--pesbw-gold); }
+.auth-panel { background:linear-gradient(135deg,#fbfaf7,#f1ece5); }
+.auth-overline { color:#8f1726; }
+.auth-intro h2 { color:#111; }
+.auth-panel form input:focus { border-color:var(--pesbw-gold); box-shadow:0 0 0 3px #d4af3725; }
+.auth-submit { border-color:var(--pesbw-gold); background:linear-gradient(105deg,#080808,#2a0d13 70%,#8f1726); }
+.auth-submit span { color:var(--pesbw-gold); }
+.auth-panel .auth-switch button { color:#941a2b; }
+.auth-assurance { border-color:#e2d4ad; }
+.auth-assurance span { color:#9f1728; }
+.auth-panel .auth-message { background:#f7eeee; border-left-color:var(--pesbw-red); color:#50101a; }
+.mobile-brand { color:#111; }
+.mobile-brand>span,.mobile-brand small { color:#a17d22; }
+.auth-card h1,.auth-card h2 { color:#111; }
+.auth-card form button { background:#111; border:1px solid var(--pesbw-gold); color:#f5d978; }
+.auth-card form button:hover { background:#8f1726; }
+.auth-card input:focus { outline-color:var(--pesbw-gold); }
+.auth-switch button { color:#941a2b; }
+.logout-button { border-color:var(--pesbw-gold); color:var(--pesbw-gold); }
