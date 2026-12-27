@@ -410,3 +410,46 @@ footer strong {
 .logout-button:hover {
   background: #493066;
 }
+
+
+/* Working dashboard controls and records */
+nav button {
+  color: #e8e1f0; text-align: left; text-decoration: none; padding: 13px 14px;
+  border: 0; border-radius: 9px; background: transparent; font: inherit;
+  font-size: 14px; cursor: pointer;
+}
+nav button:hover, nav button.active { background: #493066; color: #f0d28a; }
+.loading-screen { min-height: 100vh; display: grid; place-items: center; color: #38214f; font-weight: 700; }
+.alert { padding: 13px 16px; border-radius: 9px; margin: 0 0 18px; font-size: 14px; }
+.alert.error { color: #842029; background: #f8d7da; border: 1px solid #f5c2c7; }
+.alert.success { color: #0f5132; background: #d1e7dd; border: 1px solid #badbcc; }
+.section-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.primary-button, .record-actions button { border: 0; border-radius: 8px; padding: 12px 17px; background: #291541; color: white; font-weight: 700; cursor: pointer; }
+.primary-button:hover, .record-actions button:hover { background: #56356f; }
+.primary-button:disabled { opacity: .6; cursor: wait; }
+.dashboard-card { width: 100%; text-align: left; cursor: pointer; font: inherit; }
+.record-form { background: white; border: 1px solid #eee8f3; border-radius: 14px; padding: 24px; margin-bottom: 22px; }
+.form-heading { display: flex; justify-content: space-between; align-items: center; }
+.form-heading h3 { color: #321d49; }
+.text-button { border: 0; background: transparent; color: #99752e; font-weight: 700; cursor: pointer; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 15px 0 20px; }
+.form-grid label { display: grid; gap: 7px; color: #38214f; font-size: 13px; font-weight: 700; }
+.form-grid input, .form-grid textarea, .form-grid select { width: 100%; padding: 11px 12px; border: 1px solid #ded6e8; border-radius: 8px; font: inherit; color: #292235; background: white; }
+.form-grid textarea { resize: vertical; }
+.form-grid .file-field { grid-column: 1 / -1; }
+.records-list { display: grid; gap: 12px; }
+.record-card { background: white; border: 1px solid #eee8f3; border-radius: 12px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.record-main h3 { color: #321d49; margin-bottom: 6px; }
+.record-main p { color: #82798c; font-size: 13px; margin: 0; overflow-wrap: anywhere; }
+.record-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.record-actions button { padding: 9px 12px; font-size: 12px; }
+.record-actions .danger-button { background: #8b2635; }
+.empty-state { background: white; border: 1px dashed #cbbfd7; border-radius: 14px; padding: 40px 20px; text-align: center; }
+.empty-state > div { color: #c49a3a; font-size: 34px; }
+.empty-state h3 { color: #321d49; margin: 10px 0; }
+.empty-state p, .muted { color: #82798c; font-size: 14px; }
+@media (max-width: 700px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .section-actions, .record-card { align-items: stretch; flex-direction: column; }
+  .record-actions { justify-content: flex-start; }
+}
