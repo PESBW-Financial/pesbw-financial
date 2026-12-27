@@ -24,8 +24,34 @@ export default function Auth() {
     finally { setLoading(false); }
   }
 
-  return <div className="auth-page"><div className="auth-card"><div className="auth-crown">♛</div><h1>PESBW</h1><p className="auth-brand">FINANCIAL</p><h2>{mode === "login" ? "Welcome Back" : "Create Your Account"}</h2><p className="auth-subtitle">Your Credit. Your Money. Your Future.</p>
-    <form onSubmit={handleSubmit}><label>Email Address</label><input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Enter your email" required /><label>Password</label><input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters" minLength={8} required /><button type="submit" disabled={loading}>{loading ? "Please wait…" : mode === "login" ? "Sign In" : "Create Account"}</button></form>
-    {message && <p className="auth-message" role="status">{message}</p>}<p className="auth-switch">{mode === "login" ? "Don't have an account?" : "Already have an account?"} <button type="button" onClick={() => {setMode(mode === "login" ? "signup" : "login");setMessage("");}}>{mode === "login" ? "Register" : "Sign In"}</button></p>
-  </div></div>;
+  return <main className="auth-page">
+    <section className="auth-showcase">
+      <div className="auth-showcase-top"><span className="showcase-mark">♛</span><span>PESBW <i>FINANCIAL</i></span></div>
+      <div className="showcase-copy">
+        <p className="showcase-kicker">A NEW STANDARD IN FINANCIAL CONFIDENCE</p>
+        <h1>Your future.<br/><em>On your terms.</em></h1>
+        <p>Bring your credit journey into focus. Organize your information, follow your progress, and move forward with clarity.</p>
+        <div className="showcase-rule"><span></span><small>YOUR CREDIT. YOUR MONEY. YOUR FUTURE.</small></div>
+      </div>
+      <div className="showcase-watermark">P</div>
+      <div className="showcase-bottom"><span>PRIVATE CLIENT PORTAL</span><span>EST. 2022</span></div>
+    </section>
+    <section className="auth-panel">
+      <div className="auth-panel-inner">
+        <div className="mobile-brand"><span>♛</span><div><strong>PESBW</strong><small>FINANCIAL</small></div></div>
+        <div className="auth-intro"><span className="auth-overline">{mode === "login" ? "YOUR PRIVATE FINANCIAL SPACE" : "YOUR NEXT CHAPTER STARTS HERE"}</span><h2>{mode === "login" ? "Welcome back." : "Create your account."}</h2><p>{mode === "login" ? "Sign in to continue your journey." : "Set up your private client access."}</p></div>
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="pesbw-email">Email address</label>
+          <input id="pesbw-email" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required />
+          <label htmlFor="pesbw-password">Password</label>
+          <input id="pesbw-password" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter your password" minLength={8} required />
+          <button className="auth-submit" type="submit" disabled={loading}>{loading ? "Please wait…" : mode === "login" ? "Sign in to your account" : "Create secure account"}<span>→</span></button>
+        </form>
+        {message && <p className="auth-message" role="status">{message}</p>}
+        <p className="auth-switch">{mode === "login" ? "New to PESBW Financial?" : "Already have an account?"}<button type="button" onClick={() => {setMode(mode === "login" ? "signup" : "login");setMessage("");}}>{mode === "login" ? "Create an account" : "Sign in"}</button></p>
+        <div className="auth-assurance"><span>✧</span><p>Your information is protected by your secure account access. Never share your password.</p></div>
+        <div className="auth-legal">© {new Date().getFullYear()} PESBW LLC <span>•</span> PESBW FINANCIAL</div>
+      </div>
+    </section>
+  </main>;
 }
